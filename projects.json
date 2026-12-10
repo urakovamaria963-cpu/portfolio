@@ -15,13 +15,6 @@
       "cover": "/bakeris.webp",
       "visible": true,
       "order": 20
-    },
-    {
-      "title": "MTT",
-      "description": "mttttff",
-      "cover": "/2f6f08d1c026256ff5ef3664.jpg",
-      "visible": true,
-      "order": 100
     }
   ]
 }
