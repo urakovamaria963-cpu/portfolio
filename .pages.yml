@@ -1,0 +1,45 @@
+media:
+  input: /
+  output: /
+  extensions: [jpg, jpeg, png, webp]
+  rename: random
+  maxsize: 4MB
+content:
+  - name: portfolio
+    label: Работы портфолио
+    type: file
+    path: projects.json
+    fields:
+      - name: projects
+        label: Проекты
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Название
+            type: string
+            required: true
+          - name: description
+            label: Описание
+            type: text
+            required: true
+          - name: category
+            label: Категория
+            type: string
+          - name: cover
+            label: Обложка
+            type: image
+            required: true
+          - name: gallery
+            label: Дополнительные фотографии
+            type: image
+            options:
+              multiple: true
+          - name: visible
+            label: Показывать на сайте
+            type: boolean
+            default: true
+          - name: order
+            label: Порядок (меньше — раньше)
+            type: number
+            default: 100

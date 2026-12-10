@@ -1,0 +1,22 @@
+{
+  "projects": [
+    {
+      "title": "Coffee Shop",
+      "description": "Подбор и создание фирменного стиля для кофейни",
+      "category": "Фирменный стиль",
+      "cover": "/coffee.webp",
+      "gallery": [],
+      "visible": true,
+      "order": 10
+    },
+    {
+      "title": "Bakeris",
+      "description": "Подбор и создание фирменного стиля для пекарни",
+      "category": "Фирменный стиль",
+      "cover": "/bakeris.webp",
+      "gallery": [],
+      "visible": true,
+      "order": 20
+    }
+  ]
+}

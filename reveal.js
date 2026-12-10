@@ -4,9 +4,9 @@
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches) return;
 
-  const targets = document.querySelectorAll(
-    'main h2, .project, .about, .skills, .service, .contact, .footer'
-  );
+  const selector = 
+    'main h2, .project, .about, .skills, .service, .contact, .footer';
+  const registered = new WeakSet();
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -24,13 +24,21 @@
     observer.unobserve(el);
     el.classList.remove('reveal-pending', 'reveal-visible');
   };
-  targets.forEach((el) => {
+  const register = () => document.querySelectorAll(selector).forEach((el) => {
+    if (registered.has(el) || motion.matches) return;
+    registered.add(el);
     // Never hide content already visible on first paint (including anchor links).
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight && rect.bottom > 0) return;
     el.classList.add('reveal-pending');
     observer.observe(el);
     el.addEventListener('focusin', () => revealImmediately(el), { once: true });
+  });
+
+  register();
+  document.addEventListener('projects:updated', () => {
+    register();
+    window.dispatchEvent(new Event('resize'));
   });
 
   // Stagger neighbours without delaying an entire section or mobile column.
@@ -50,7 +58,7 @@
   const onMotionChange = (event) => {
     if (!event.matches) return;
     observer.disconnect();
-    targets.forEach(revealImmediately);
+    document.querySelectorAll(selector).forEach(revealImmediately);
   };
   if (motion.addEventListener) motion.addEventListener('change', onMotionChange);
   else if (motion.addListener) motion.addListener(onMotionChange);
